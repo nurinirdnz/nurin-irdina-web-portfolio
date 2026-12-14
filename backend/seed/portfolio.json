@@ -2,6 +2,38 @@
   "email": "nurinirdnz@gmail.com",
   "projects": [
     {
+      "id": "vendraloop",
+      "name": "VendraLoop",
+      "subtitle": "When to visit, what to buy, what to fix.",
+      "category": "Full-stack · Machine learning · Hackathon",
+      "context": "Team leader · ILMUcode: Jom Bina Hackathon 2026 (YTL AI Labs)",
+      "type": "ai",
+      "featured": true,
+      "stack": [
+        "React",
+        "TypeScript",
+        "Python",
+        "FastAPI",
+        "LightGBM",
+        "Supabase"
+      ],
+      "description": "A mobile-first web app that tells small vending machine owners when to visit, what to buy and what to fix, with no extra hardware. Built by a four-person student team, in English and Bahasa Melayu.",
+      "detail": "A React 19 and TypeScript web app on Vercel calls a Python FastAPI backend on Render. Supabase PostgreSQL, Auth and row-level security keep each owner’s data private. Owners count stock on their phone or upload a machine .DEX or .CSV file. Three LightGBM quantile models (P50, P80, P90) forecast daily demand, and a newsvendor rule sizes each restock by weighing lost profit against spoilage. Slots with less than 14 days of history use safe starter estimates. As team leader I owned the AI/ML and decision systems. The model was trained on a public US vending dataset, so busy Malaysian slots use the starter estimate until local sales data exists. In a one-day trial on 7 December 2026, eight testers, including a vending machine owner and staff, rated the app 4.9 / 5 on average. This was a small first-impressions trial, not a measured result.",
+      "features": [
+        "LightGBM quantile forecasts that beat three baselines on MAE, WAPE and pinball loss on a held-out test period",
+        "Newsvendor restock sizing, with safe starter estimates for slots that have little sales history",
+        "Reads .DEX and .CSV machine files and flags early cooling or coil faults",
+        "Combined refill-and-repair routes ordered with 2-Opt on an interactive map",
+        "Owner approval inbox for costly or risky plans, with a permanent audit trail",
+        "Shopping lists shared to WhatsApp in one tap, in English or Bahasa Melayu",
+        "Supabase row-level security, with pytest, Vitest, type checks and linting in GitHub Actions CI"
+      ],
+      "tools": "React 19 · TypeScript · Vite · Tailwind CSS 4 · React Router 7 · Leaflet · Recharts · Python 3.11 · FastAPI · Pydantic v2 · LightGBM · scikit-learn · pandas · NumPy · Supabase PostgreSQL · Supabase Auth · Row-Level Security · pytest · Vitest · GitHub Actions · Docker · Jira · Vercel · Render",
+      "skills": "Team leadership, demand forecasting, model evaluation, decision systems, full-stack development, database security, bilingual UX and automated testing.",
+      "url": "https://github.com/nurinirdnz/vendraloop",
+      "demo": "https://vendraloop.vercel.app"
+    },
+    {
       "id": "simetown",
       "name": "SimeTown",
       "subtitle": "One township, one sign-in.",
@@ -33,6 +65,37 @@
       "skills": "Team leadership, system architecture, full-stack development, database design, web security, AI integration, accessibility, internationalisation, automated testing and CI/CD.",
       "url": "https://github.com/nurinirdnz/SimeTown",
       "demo": "https://simetown.onrender.com/"
+    },
+    {
+      "id": "finwiseiq",
+      "name": "FinWiseIQ",
+      "subtitle": "Understand finance. Navigate compliance.",
+      "category": "AI · RAG chatbot · Course project",
+      "context": "Team leader · CSC649 Special Topics in Computer Science",
+      "type": "ai",
+      "featured": true,
+      "stack": [
+        "Python",
+        "Sentence Transformers",
+        "OpenAI API",
+        "Gradio",
+        "pandas",
+        "pytest"
+      ],
+      "description": "A RAG chatbot that answers questions on Islamic finance and Malaysian financial compliance from a curated, sourced dataset. Every answer lists its sources, and it says when it does not know.",
+      "detail": "Questions are embedded with Sentence Transformers (all-MiniLM-L6-v2) and matched by cosine similarity against a 55-pair Q&A dataset written from Bank Negara Malaysia, FATF, IFSB and Securities Commission Malaysia documents. The top three matches go to the OpenAI API with a system prompt that limits the answer to that context. If no match passes a 0.45 similarity threshold, the chatbot returns a fallback message without calling the model. As team leader I set up the project and architecture, built the retrieval, threshold calibration and end-to-end pipeline, connected the Gradio interface, and set up CI. In an end-to-end evaluation on 20 test questions, the right source was in the top three for all 15 in-scope questions, and all 5 out-of-scope questions were refused. FinWiseIQ is an educational assistant, not financial or Shariah advice.",
+      "features": [
+        "Semantic retrieval with Sentence Transformers and a calibrated relevance threshold",
+        "Answers grounded in retrieved context, with a source list for every answer",
+        "Out-of-scope questions refused without calling the LLM",
+        "Follow-up questions keep the earlier topic; small talk is answered in English or Malay",
+        "Safe error messages for API failures and timeouts, with the API key redacted from logs",
+        "148 automated tests run by GitHub Actions on every pull request",
+        "Evaluated on retrieval, correctness, faithfulness, refusal and usefulness"
+      ],
+      "tools": "Python 3.11 · pandas · sentence-transformers (all-MiniLM-L6-v2) · PyTorch · OpenAI API (Chat Completions) · python-dotenv · Gradio · pytest · GitHub Actions · Git · Jira",
+      "skills": "Team leadership, retrieval-augmented generation, semantic search, LLM integration, AI evaluation, automated testing and CI.",
+      "url": "https://github.com/nurinirdnz/csc649-group03-finwiseiq"
     },
     {
       "id": "jomdekan",
@@ -105,7 +168,6 @@
       "category": "Final Year Project · Machine learning",
       "context": "Final Year Project · In progress (requirements and planning stage)",
       "type": "ai",
-      "featured": true,
       "stack": [
         "Python",
         "pandas",
@@ -225,31 +287,6 @@
       ],
       "tools": "Java · JSP · Java Servlets · JavaBeans · MySQL · HTML · CSS · MVC",
       "skills": "Java web development, OOP, MVC architecture, database design, CRUD operations and session management."
-    },
-    {
-      "id": "csc640",
-      "name": "Git, Testing & CI/CD Lab",
-      "subtitle": "Ship only what passes.",
-      "category": "Python · Testing & CI/CD",
-      "type": "tooling",
-      "stack": [
-        "Python",
-        "pytest",
-        "GitHub Actions",
-        "GitHub Pages"
-      ],
-      "description": "A CSC640 course lab practising Git branching, pull requests, Python unit testing, GitHub Actions CI and GitHub Pages deployment.",
-      "detail": "A small Python study-planner module covered by pytest unit tests. A GitHub Actions workflow runs the tests on every push and pull request, and deploys the static site to GitHub Pages from main only after the tests pass. The repository also holds a weighted tech-stack evaluation for the final year project.",
-      "features": [
-        "pytest unit tests for deadline, urgency, sorting and completion helpers",
-        "Continuous integration on every push and pull request",
-        "Test-gated GitHub Pages deployment from main",
-        "Weighted decision matrix and decision record for a tech-stack choice"
-      ],
-      "tools": "Python 3.12 · pytest · GitHub Actions · GitHub Pages · Git",
-      "skills": "Version control, automated testing, continuous integration, deployment and technical decision records.",
-      "url": "https://github.com/nurinirdnz/CSC640-week4-lab",
-      "demo": "https://nurinirdnz.github.io/CSC640-week4-lab/"
     },
     {
       "id": "pickupla",

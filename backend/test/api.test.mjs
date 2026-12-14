@@ -13,7 +13,7 @@ const message={name:'Example Visitor',email:'visitor@example.com',message:'I wou
 
 test('public portfolio is served from SQLite and static assets load',async t=>{
  const {app,db}=fixture(t),client=request(app);
- const result=await client.get('/api/portfolio').expect(200);assert.equal(result.body.projects.length,11);
+ const result=await client.get('/api/portfolio').expect(200);assert.equal(result.body.projects.length,12);
  db.prepare("UPDATE settings SET value=? WHERE key='email'").run('updated@example.com');
  assert.equal((await client.get('/api/portfolio')).body.email,'updated@example.com');
  await client.get('/').expect(200).expect('Content-Type',/html/);
@@ -70,7 +70,7 @@ test('expired sessions are rejected and production cookies are secure',async t=>
 });
 test('SQLite retains submissions across restart without duplicating seed projects',()=>{
  const dir=mkdtempSync(join(tmpdir(),'portfolio-test-')),file=join(dir,'test.sqlite');
- try{let db=openDatabase(file);db.prepare('INSERT INTO messages(id,name,email,message) VALUES(?,?,?,?)').run('test-id',message.name,message.email,message.message);db.close();db=openDatabase(file);assert.equal(db.prepare('SELECT COUNT(*) n FROM messages').get().n,1);assert.equal(db.prepare('SELECT COUNT(*) n FROM projects').get().n,11);db.close();}finally{rmSync(dir,{recursive:true,force:true});}
+ try{let db=openDatabase(file);db.prepare('INSERT INTO messages(id,name,email,message) VALUES(?,?,?,?)').run('test-id',message.name,message.email,message.message);db.close();db=openDatabase(file);assert.equal(db.prepare('SELECT COUNT(*) n FROM messages').get().n,1);assert.equal(db.prepare('SELECT COUNT(*) n FROM projects').get().n,12);db.close();}finally{rmSync(dir,{recursive:true,force:true});}
 });
 const mail={notifyEmail:'owner@example.com',brevoApiKey:'test-key',brevoSenderEmail:'sender@example.com'};
 function mockFetch(t,ok=true){const calls=[];const original=globalThis.fetch;globalThis.fetch=async(url,init)=>{calls.push({url,body:JSON.parse(init.body)});return {ok,status:ok?201:500,text:async()=>'fail'};};t.after(()=>{globalThis.fetch=original;});return calls;}
@@ -98,7 +98,7 @@ test('email-only mode reports a failed send instead of claiming success',async t
 test('email-only mode without email settings keeps projects up but refuses contact',async t=>{
  const calls=mockFetch(t);
  const {app}=fixture(t,{inbox:false,adminPassword:undefined}),client=request(app);
- assert.equal((await client.get('/api/portfolio').expect(200)).body.projects.length,11);
+ assert.equal((await client.get('/api/portfolio').expect(200)).body.projects.length,12);
  await post(client,'/api/contact',message).expect(503);
  assert.equal(calls.length,0);
 });
@@ -108,7 +108,7 @@ test('Vercel entry loads seeded projects in email-only mode',async t=>{
  t.after(()=>{for(const k of keys){if(saved[k]===undefined)delete process.env[k];else process.env[k]=saved[k];}});
  const {default:app}=await import('../../api/index.mjs');
  const result=await request(app).get('/api/portfolio').expect(200);
- assert.equal(result.body.projects.length,11);
+ assert.equal(result.body.projects.length,12);
  await request(app).get('/api/admin/session').expect(404);
  await request(app).post('/api/contact').set('Origin',origin).send(message).expect(403);
 });

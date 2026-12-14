@@ -103,9 +103,9 @@ function fixture(fetchPortfolio = async () => ({ ok: true, json: async () => see
 test("featured work exposes API descriptions, stacks, and features with only supplied source URLs", async () => {
   const f = fixture(); await f.completion;
   const html = f.nodes["#featured-grid"].innerHTML;
-  assert.equal((html.match(/class="project-card/g) || []).length, 4);
-  assert.equal((html.match(/data-stack-card/g) || []).length, 4);
-  assert.equal((html.match(/data-slide="/g) || []).length, 4);
+  assert.equal((html.match(/class="project-card/g) || []).length, 5);
+  assert.equal((html.match(/data-stack-card/g) || []).length, 5);
+  assert.equal((html.match(/data-slide="/g) || []).length, 5);
   assert.match(html, /aria-roledescription="carousel"/);
   assert.match(html, /data-direction="previous"/);
   assert.match(html, /data-direction="next"/);
@@ -115,8 +115,10 @@ test("featured work exposes API descriptions, stacks, and features with only sup
   assert.match(html, /class="project-context">Team leader/);
   assert.match(html, /href="https:\/\/github.com\/nurinirdnz\/Jom-Dekan"/);
   assert.match(html, /href="https:\/\/simetown.onrender.com\/"[^>]*>Live demo/);
-  // Four GitHub repositories plus one live demo; projects without URLs get no links.
-  assert.equal((html.match(/href=/g) || []).length, 5);
+  assert.match(html, /href="https:\/\/vendraloop.vercel.app"[^>]*>Live demo/);
+  assert.match(html, /calibrated relevance threshold/i);
+  // Five GitHub repositories plus two live demos; projects without URLs get no links.
+  assert.equal((html.match(/href=/g) || []).length, 7);
   assert.doesNotMatch(html, /<button[^>]*>(?:(?!<\/button>)[\s\S])*<a\b/);
   assert.equal(f.nodes["#archive-count"].textContent, "/ 7");
 });
@@ -127,15 +129,15 @@ test("rolling project controls, keyboard navigation, and swipe update the active
   await f.nodes["#featured-grid"].emit("click", {
     target: { closest: selector => selector === "[data-direction]" ? next : null },
   });
-  assert.match(f.rolling.status.innerHTML, /JomDekan/);
+  assert.match(f.rolling.status.innerHTML, /SimeTown/);
   assert.equal(f.rolling.cards[1].attrs["aria-hidden"], "false");
   assert.equal(f.rolling.cards[0].controls[0].attrs.tabindex, "-1");
   await f.rolling.root.emit("keydown", { key: "ArrowRight" });
-  assert.match(f.rolling.status.innerHTML, /JomBeli/);
+  assert.match(f.rolling.status.innerHTML, /FinWiseIQ/);
   await f.rolling.root.emit("pointerdown", { clientX: 120, target: { closest: () => null } });
   await f.rolling.root.emit("pointerup", { clientX: 20 });
-  assert.match(f.rolling.status.innerHTML, /Fire Hotspot/);
-  assert.match(f.rolling.status.innerHTML, /<span>04<\/span> \/ 04/);
+  assert.match(f.rolling.status.innerHTML, /JomDekan/);
+  assert.match(f.rolling.status.innerHTML, /<span>04<\/span> \/ 05/);
 });
 
 test("archive filters retain details and dialog returns focus to the activating control", async () => {
@@ -165,8 +167,8 @@ test("skill evidence links reveal and focus the referenced featured project", as
   await f.document.emit("click", {
     target: { closest: selector => selector === 'a[href^="#project-"]' ? link : null },
   });
-  assert.equal(f.rolling.cards[2].attrs["aria-hidden"], "false");
-  assert.equal(f.rolling.cards[2].focused, true);
+  assert.equal(f.rolling.cards[4].attrs["aria-hidden"], "false");
+  assert.equal(f.rolling.cards[4].focused, true);
   assert.match(f.rolling.status.innerHTML, /JomBeli/);
 });
 

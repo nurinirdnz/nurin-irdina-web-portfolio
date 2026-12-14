@@ -13,7 +13,7 @@ The application includes a responsive portfolio frontend, an Express REST API, p
 ## Features
 
 - Light/dark theme toggle with system-preference detection and no flash-of-wrong-theme
-- Interactive rolling stack for three featured engineering projects, plus four compact project summaries
+- Interactive rolling stack for five featured engineering projects, plus seven compact project summaries
 - Professional experience, leadership, and volunteering within the main portfolio
 - Keyboard, pointer and swipe project navigation with reduced-motion support
 - Project information loaded from SQLite through a REST API

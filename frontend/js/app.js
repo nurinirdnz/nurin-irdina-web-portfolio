@@ -93,6 +93,20 @@
   const diagram = (caption, ...nodes) =>
     `<div class="architecture">${nodes.map((n, i) => (i ? '<div class="arch-connector"></div>' : "") + n).join("")}</div><p class="arch-caption">${caption}</p>`;
   const previews = {
+    vendraloop: diagram(
+      "Simplified architecture overview.",
+      node(1, "React + TypeScript", "Bilingual mobile web app"),
+      node(2, "FastAPI", "Forecasts, .DEX checks &amp; routes"),
+      node(3, "LightGBM", "P50 / P80 / P90 demand"),
+      node(4, "Supabase", "PostgreSQL, Auth &amp; RLS"),
+    ),
+    finwiseiq: diagram(
+      "Simplified RAG pipeline.",
+      node(1, "Gradio UI", "Question &amp; chat history"),
+      node(2, "Sentence Transformers", "Top-3 semantic retrieval"),
+      node(3, "Relevance check", "Fallback below 0.45"),
+      node(4, "OpenAI API", "Grounded answer + sources"),
+    ),
     simetown: diagram(
       "Simplified architecture overview.",
       node(1, "Next.js + React", "Role-based screens"),
@@ -135,7 +149,7 @@
   };
   // Select highlights from API data; full capabilities remain in each dialog.
   const highlightIndexes = {
-    simetown: [0, 1, 6], jomdekan: [2, 3, 7], jombeli: [0, 1, 2], fyp: [0, 1, 2],
+    vendraloop: [0, 1, 4], finwiseiq: [0, 2, 5], simetown: [0, 1, 6], jomdekan: [2, 3, 7], jombeli: [0, 1, 2], fyp: [0, 1, 2],
     fitwus: [0, 2, 4], animals: [0, 1, 3],
   };
   const pad = (n) => String(n).padStart(2, "0");
